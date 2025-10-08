@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scientific Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #b2ebf2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calculator {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 22px;
+            color: #00796b;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            margin-bottom: 10px;
+            border: 2px solid #00796b;
+            border-radius: 5px;
+            text-align: right;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 16px;
+            background-color: #009688;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004d40;
+        }
+
+        .wide {
+            grid-column: span 4;
+            background-color: #d32f2f;
+        }
+    </style>
+
+    <script>
+        function display(val) {
+            document.getElementById("result").value += val;
+        }
+
+        function calculate() {
+            try {
+                let str = document.getElementById("result").value;
+                let ans = Function('"use strict";return (' + str + ')')();
+                document.getElementById("result").value = ans;
+            } catch (e) {
+                document.getElementById("result").value = "Error";
+            }
+        }
+
+        function clearScreen() {
+            document.getElementById("result").value = "";
+        }
+
+        function applyFunc(func) {
+            try {
+                let val = parseFloat(document.getElementById("result").value);
+                let result;
+                switch(func) {
+                    case 'sqrt': result = Math.sqrt(val); break;
+                    case 'pow2': result = Math.pow(val, 2); break;
+                    case 'log': result = Math.log10(val); break;
+                    case 'sin': result = Math.sin(val * Math.PI / 180); break;
+                    case 'cos': result = Math.cos(val * Math.PI / 180); break;
+                    case 'tan': result = Math.tan(val * Math.PI / 180); break;
+                    default: result = "Error";
+                }
+                document.getElementById("result").value = result;
+            } catch (e) {
+                document.getElementById("result").value = "Error";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="calculator">
+        <div class="title">🔬 Scientific Calculator</div>
+        <input type="text" id="result" readonly />
+
+        <div class="buttons">
+            <button onclick="display('1')">1</button>
+            <button onclick="display('2')">2</button>
+            <button onclick="display('3')">3</button>
+            <button onclick="display('+')">+</button>
+
+            <button onclick="display('4')">4</button>
+            <button onclick="display('5')">5</button>
+            <button onclick="display('6')">6</button>
+            <button onclick="display('-')">−</button>
+
+            <button onclick="display('7')">7</button>
+            <button onclick="display('8')">8</button>
+            <button onclick="display('9')">9</button>
+            <button onclick="display('*')">×</button>
+
+            <button onclick="display('.')">.</button>
+            <button onclick="display('0')">0</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="display('/')">÷</button>
+
+            <button onclick="applyFunc('sqrt')">√</button>
+            <button onclick="applyFunc('pow2')">x²</button>
+            <button onclick="applyFunc('log')">log</button>
+            <button onclick="clearScreen()">C</button>
+
+            <button onclick="applyFunc('sin')">sin</button>
+            <button onclick="applyFunc('cos')">cos</button>
+            <button onclick="applyFunc('tan')">tan</button>
+            <button class="wide" onclick="clearScreen()">Clear All</button>
+        </div>
+    </div>
+</body>
+</html>
